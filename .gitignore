@@ -1,0 +1,5 @@
+data/raw/
+backup/
+*.bak
+__pycache__/
+.env

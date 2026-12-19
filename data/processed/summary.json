@@ -1,0 +1,630 @@
+{
+ "years": [
+  "2013",
+  "2016",
+  "2017",
+  "2020",
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "scenes_per_summer": {
+  "2013": 2,
+  "2016": 2,
+  "2017": 2,
+  "2020": 2,
+  "2022": 2,
+  "2023": 8,
+  "2024": 2,
+  "2025": 2
+ },
+ "sites": {
+  "A": 45,
+  "C": 54,
+  "P": 100
+ },
+ "thresholds_mi": [
+  0.5,
+  1.0,
+  2.0
+ ],
+ "results": {
+  "A": {
+   "0.5": {
+    "avg": {
+     "people": 18986,
+     "share": 0.1983,
+     "moe_share": 0.0142,
+     "block_groups": 150,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 22521,
+     "share": 0.2352,
+     "moe_share": 0.0149,
+     "block_groups": 152,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 18446,
+     "share": 0.1926,
+     "moe_share": 0.014,
+     "block_groups": 153,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 18235,
+     "share": 0.1904,
+     "moe_share": 0.014,
+     "block_groups": 142,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 19658,
+     "share": 0.2053,
+     "moe_share": 0.0147,
+     "block_groups": 152,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 18987,
+     "share": 0.1983,
+     "moe_share": 0.0141,
+     "block_groups": 148,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 21600,
+     "share": 0.2256,
+     "moe_share": 0.0152,
+     "block_groups": 152,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 21033,
+     "share": 0.2196,
+     "moe_share": 0.0147,
+     "block_groups": 152,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 18779,
+     "share": 0.1961,
+     "moe_share": 0.014,
+     "block_groups": 148,
+     "p65_total": 95764
+    }
+   },
+   "1.0": {
+    "avg": {
+     "people": 12517,
+     "share": 0.1307,
+     "moe_share": 0.0109,
+     "block_groups": 91,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 14437,
+     "share": 0.1508,
+     "moe_share": 0.0114,
+     "block_groups": 100,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 11872,
+     "share": 0.124,
+     "moe_share": 0.0108,
+     "block_groups": 87,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 10350,
+     "share": 0.1081,
+     "moe_share": 0.01,
+     "block_groups": 74,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 12823,
+     "share": 0.1339,
+     "moe_share": 0.0114,
+     "block_groups": 91,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 12792,
+     "share": 0.1336,
+     "moe_share": 0.011,
+     "block_groups": 90,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 13217,
+     "share": 0.138,
+     "moe_share": 0.0116,
+     "block_groups": 89,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 13376,
+     "share": 0.1397,
+     "moe_share": 0.0112,
+     "block_groups": 91,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 11533,
+     "share": 0.1204,
+     "moe_share": 0.0106,
+     "block_groups": 84,
+     "p65_total": 95764
+    }
+   },
+   "2.0": {
+    "avg": {
+     "people": 3944,
+     "share": 0.0412,
+     "moe_share": 0.0063,
+     "block_groups": 24,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 5572,
+     "share": 0.0582,
+     "moe_share": 0.0073,
+     "block_groups": 32,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 2817,
+     "share": 0.0294,
+     "moe_share": 0.0053,
+     "block_groups": 19,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 3177,
+     "share": 0.0332,
+     "moe_share": 0.0056,
+     "block_groups": 20,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 4741,
+     "share": 0.0495,
+     "moe_share": 0.0075,
+     "block_groups": 27,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 3944,
+     "share": 0.0412,
+     "moe_share": 0.0063,
+     "block_groups": 24,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 3719,
+     "share": 0.0388,
+     "moe_share": 0.0069,
+     "block_groups": 21,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 3549,
+     "share": 0.0371,
+     "moe_share": 0.0061,
+     "block_groups": 22,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 3625,
+     "share": 0.0379,
+     "moe_share": 0.0066,
+     "block_groups": 20,
+     "p65_total": 95764
+    }
+   }
+  },
+  "C": {
+   "0.5": {
+    "avg": {
+     "people": 18582,
+     "share": 0.194,
+     "moe_share": 0.014,
+     "block_groups": 145,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 22149,
+     "share": 0.2313,
+     "moe_share": 0.0148,
+     "block_groups": 148,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 18042,
+     "share": 0.1884,
+     "moe_share": 0.0138,
+     "block_groups": 148,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 17831,
+     "share": 0.1862,
+     "moe_share": 0.0138,
+     "block_groups": 137,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 19254,
+     "share": 0.2011,
+     "moe_share": 0.0145,
+     "block_groups": 147,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 18583,
+     "share": 0.194,
+     "moe_share": 0.0139,
+     "block_groups": 143,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 21196,
+     "share": 0.2213,
+     "moe_share": 0.015,
+     "block_groups": 147,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 20629,
+     "share": 0.2154,
+     "moe_share": 0.0145,
+     "block_groups": 147,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 18375,
+     "share": 0.1919,
+     "moe_share": 0.0139,
+     "block_groups": 143,
+     "p65_total": 95764
+    }
+   },
+   "1.0": {
+    "avg": {
+     "people": 12458,
+     "share": 0.1301,
+     "moe_share": 0.0109,
+     "block_groups": 89,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 14378,
+     "share": 0.1501,
+     "moe_share": 0.0113,
+     "block_groups": 98,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 11813,
+     "share": 0.1234,
+     "moe_share": 0.0108,
+     "block_groups": 85,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 10291,
+     "share": 0.1075,
+     "moe_share": 0.01,
+     "block_groups": 72,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 12764,
+     "share": 0.1333,
+     "moe_share": 0.0113,
+     "block_groups": 89,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 12733,
+     "share": 0.133,
+     "moe_share": 0.011,
+     "block_groups": 88,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 13158,
+     "share": 0.1374,
+     "moe_share": 0.0116,
+     "block_groups": 87,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 13317,
+     "share": 0.1391,
+     "moe_share": 0.0111,
+     "block_groups": 89,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 11474,
+     "share": 0.1198,
+     "moe_share": 0.0105,
+     "block_groups": 82,
+     "p65_total": 95764
+    }
+   },
+   "2.0": {
+    "avg": {
+     "people": 3944,
+     "share": 0.0412,
+     "moe_share": 0.0063,
+     "block_groups": 24,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 5572,
+     "share": 0.0582,
+     "moe_share": 0.0073,
+     "block_groups": 32,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 2817,
+     "share": 0.0294,
+     "moe_share": 0.0053,
+     "block_groups": 19,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 3177,
+     "share": 0.0332,
+     "moe_share": 0.0056,
+     "block_groups": 20,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 4741,
+     "share": 0.0495,
+     "moe_share": 0.0075,
+     "block_groups": 27,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 3944,
+     "share": 0.0412,
+     "moe_share": 0.0063,
+     "block_groups": 24,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 3719,
+     "share": 0.0388,
+     "moe_share": 0.0069,
+     "block_groups": 21,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 3549,
+     "share": 0.0371,
+     "moe_share": 0.0061,
+     "block_groups": 22,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 3625,
+     "share": 0.0379,
+     "moe_share": 0.0066,
+     "block_groups": 20,
+     "p65_total": 95764
+    }
+   }
+  },
+  "P": {
+   "0.5": {
+    "avg": {
+     "people": 17046,
+     "share": 0.178,
+     "moe_share": 0.0134,
+     "block_groups": 132,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 20687,
+     "share": 0.216,
+     "moe_share": 0.0143,
+     "block_groups": 139,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 16099,
+     "share": 0.1681,
+     "moe_share": 0.0132,
+     "block_groups": 130,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 15269,
+     "share": 0.1594,
+     "moe_share": 0.0127,
+     "block_groups": 115,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 17619,
+     "share": 0.184,
+     "moe_share": 0.014,
+     "block_groups": 132,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 16519,
+     "share": 0.1725,
+     "moe_share": 0.0132,
+     "block_groups": 128,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 19855,
+     "share": 0.2073,
+     "moe_share": 0.0146,
+     "block_groups": 137,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 19046,
+     "share": 0.1989,
+     "moe_share": 0.0139,
+     "block_groups": 133,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 16868,
+     "share": 0.1761,
+     "moe_share": 0.0134,
+     "block_groups": 129,
+     "p65_total": 95764
+    }
+   },
+   "1.0": {
+    "avg": {
+     "people": 9202,
+     "share": 0.0961,
+     "moe_share": 0.0089,
+     "block_groups": 71,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 11833,
+     "share": 0.1236,
+     "moe_share": 0.01,
+     "block_groups": 83,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 8275,
+     "share": 0.0864,
+     "moe_share": 0.0088,
+     "block_groups": 66,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 6852,
+     "share": 0.0716,
+     "moe_share": 0.0076,
+     "block_groups": 54,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 10213,
+     "share": 0.1066,
+     "moe_share": 0.01,
+     "block_groups": 72,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 9225,
+     "share": 0.0963,
+     "moe_share": 0.009,
+     "block_groups": 69,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 10090,
+     "share": 0.1054,
+     "moe_share": 0.01,
+     "block_groups": 71,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 10038,
+     "share": 0.1048,
+     "moe_share": 0.0092,
+     "block_groups": 71,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 8825,
+     "share": 0.0922,
+     "moe_share": 0.0092,
+     "block_groups": 65,
+     "p65_total": 95764
+    }
+   },
+   "2.0": {
+    "avg": {
+     "people": 1783,
+     "share": 0.0186,
+     "moe_share": 0.004,
+     "block_groups": 10,
+     "p65_total": 95764
+    },
+    "2013": {
+     "people": 3850,
+     "share": 0.0402,
+     "moe_share": 0.0057,
+     "block_groups": 20,
+     "p65_total": 95764
+    },
+    "2016": {
+     "people": 1198,
+     "share": 0.0125,
+     "moe_share": 0.0032,
+     "block_groups": 8,
+     "p65_total": 95764
+    },
+    "2017": {
+     "people": 1345,
+     "share": 0.014,
+     "moe_share": 0.0032,
+     "block_groups": 9,
+     "p65_total": 95764
+    },
+    "2020": {
+     "people": 2382,
+     "share": 0.0249,
+     "moe_share": 0.0055,
+     "block_groups": 12,
+     "p65_total": 95764
+    },
+    "2022": {
+     "people": 1783,
+     "share": 0.0186,
+     "moe_share": 0.004,
+     "block_groups": 10,
+     "p65_total": 95764
+    },
+    "2023": {
+     "people": 2272,
+     "share": 0.0237,
+     "moe_share": 0.0056,
+     "block_groups": 12,
+     "p65_total": 95764
+    },
+    "2024": {
+     "people": 1388,
+     "share": 0.0145,
+     "moe_share": 0.0036,
+     "block_groups": 8,
+     "p65_total": 95764
+    },
+    "2025": {
+     "people": 1736,
+     "share": 0.0181,
+     "moe_share": 0.0049,
+     "block_groups": 8,
+     "p65_total": 95764
+    }
+   }
+  }
+ },
+ "labels": {
+  "heat": "proxy: late-morning Landsat surface temperature on 100 F+ days, clear scenes only",
+  "sites": "observed: City-named sites, current snapshot; C and P are scenarios",
+  "counts": "ACS 2023 5-year, margins of error approximate"
+ }
+}

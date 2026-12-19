@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austin: older residents, heat and distance from a cool place</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<style>
+:root{--paper:#f7f4ee;--ink:#222;--muted:#6b665c;--rule:#d8d2c4;--hotfar:#b5472a;--hot:#e3c9a8;--far:#dde4e8;--other:#efeadf}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+#app{display:flex;height:100%}
+#side{width:390px;min-width:320px;overflow:auto;padding:18px 20px 40px;border-right:1px solid var(--rule)}
+#stage{position:relative;flex:1;overflow:hidden}
+.m{position:absolute;top:0;left:0;right:0;bottom:0}
+#bar{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#222;z-index:5;cursor:ew-resize;touch-action:none}
+#bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.lbl{position:absolute;top:10px;z-index:4;background:rgba(255,253,248,.93);border:1px solid var(--rule);padding:4px 8px;font-size:13px;pointer-events:none;max-width:38%}
+#lblL{left:56px}
+#lblR{right:10px}
+h1{font-size:20px;line-height:1.25;margin:0 0 6px}
+.q{color:var(--muted);font-size:14px;margin:0 0 12px}
+.tabs{display:flex;margin:0 0 10px}
+.tabs button{flex:1;font:inherit;font-size:14px;padding:7px;border:1px solid var(--rule);background:#fff;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#tourBtn{width:100%;font:inherit;font-size:14px;padding:8px;margin:0 0 14px;border:1px solid var(--hotfar);color:var(--hotfar);background:#fff;cursor:pointer}
+.box{border:1px solid var(--rule);background:#fffdf8;padding:12px 14px;margin:0 0 14px}
+.big{font-size:32px;line-height:1;margin:0 0 2px;color:var(--hotfar)}
+.small{font-size:12.5px;color:var(--muted);line-height:1.4}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+select{width:100%;font:inherit;font-size:14px;padding:6px;border:1px solid var(--rule);background:#fff}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.sw i{width:16px;height:12px;border:1px solid #bbb;display:inline-block}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--rule);padding:1px 6px;margin:0 4px 4px 0;color:var(--muted)}
+details{margin:0 0 14px;font-size:13.5px;line-height:1.45}
+summary{cursor:pointer;font-weight:bold}
+table{border-collapse:collapse}
+#tbl th,#tbl td{padding:2px 6px;font-size:12.5px;text-align:right}
+#tbl th:first-child,#tbl td:first-child{text-align:left}
+#tbl th{color:var(--muted);font-weight:normal;border-bottom:1px solid var(--rule)}
+#detail td{padding:2px 8px 2px 0;vertical-align:top;font-size:13px}
+#detail td:first-child{color:var(--muted)}
+#detail h2{font-size:15px;margin:0 0 6px}
+.hidden{display:none !important}
+body.hind .ovonly{display:none}
+body:not(.hind) .hionly{display:none}
+#tour{position:absolute;left:16px;bottom:36px;z-index:6;width:min(370px,calc(100% - 32px));background:#fffdf8;border:1px solid var(--ink);padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#tour .tstep{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#tour h3{font-size:16px;margin:2px 0 6px}
+#tour p{font-size:13.5px;line-height:1.45;margin:0 0 10px}
+#tour .tbtn{display:flex;gap:8px}
+#tour button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--ink);background:#fff;cursor:pointer}
+#tour button.pri{background:var(--ink);color:#fff}
+#tour button:disabled{opacity:.35;cursor:default}
+@media(max-width:800px){#app{flex-direction:column-reverse}#side{width:100%;height:50%;border-right:0;border-top:1px solid var(--rule)}#stage{height:50%}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="side">
+  <h1>Older residents, heat and distance from a cool place in Austin</h1>
+  <p class="q">How many residents 65+ live in the hottest third of the city and more than a set distance from a cool public place that the City names?</p>
+
+  <div class="tabs"><button id="tabO" class="on">Overview</button><button id="tabH">Hindcast swipe</button></div>
+  <button id="tourBtn">Take the 8-step tour</button>
+
+  <div class="box" id="headline">Loading...</div>
+
+  <div class="ovonly">
+    <label for="layer">Heat layer (hottest third of block groups)</label>
+    <select id="layer"></select>
+  </div>
+  <div class="hionly">
+    <label for="year">Summer to predict</label>
+    <select id="year"></select>
+    <label for="method">Prediction made from</label>
+    <select id="method">
+      <option value="avg">Average of all earlier summers (the model)</option>
+      <option value="prev">Previous summer only (the baseline)</option>
+    </select>
+  </div>
+  <label for="set">Cool-place set</label>
+  <select id="set"></select>
+  <label for="thr">Farther than</label>
+  <select id="thr"></select>
+  <div style="margin-top:10px" id="tags"></div>
+
+  <div class="box" style="margin-top:12px">
+    <div class="sw"><i style="background:var(--hotfar)"></i><span id="lg1"></span></div>
+    <div class="sw"><i style="background:var(--hot)"></i><span>Hottest third, within the distance</span></div>
+    <div class="sw"><i style="background:var(--far)"></i><span>Not in the hottest third, farther than the distance</span></div>
+    <div class="sw"><i style="background:var(--other)"></i><span>Neither</span></div>
+    <div class="sw ovonly"><i style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#555 3px,#555 4px)"></i><span>Hatched: hot in some summers but not others (average layer only)</span></div>
+    <div class="sw hionly"><i style="border:2px solid #111;background:#fff"></i><span>Outlined: prediction and actual disagree on hot and far</span></div>
+    <div class="sw"><span style="width:16px;text-align:center">&#9679;</span><span>Observed City-named site</span></div>
+    <div class="sw"><span style="width:16px;text-align:center">&#9675;</span><span>Added in the scenario sets</span></div>
+  </div>
+
+  <div class="box hionly">
+    <div class="small" style="margin-bottom:6px">All six summers that can be predicted, for the chosen set and distance. Counts are residents 65+ in the hot, far block groups. Overlap is the share of people flagged by either map that both flag.</div>
+    <table id="tbl"></table>
+    <div class="small" id="avgs" style="margin-top:8px"></div>
+  </div>
+
+  <div class="box" id="detail"><div class="small">Click a block group for its outlook.</div></div>
+
+  <details>
+    <summary>What was tested, and what failed</summary>
+    <p>Proposed answer, written before any analysis: the largest distance gaps are in moderately hot areas with many residents 65+ or households without a car.</p>
+    <p>Result: not supported. The farthest 10% of block groups (59) have a 65+ share of 9.2% (&plusmn;0.8) against 10.4% (&plusmn;0.3) for the rest, and a no-vehicle household share of 3.1% (&plusmn;1.0) against 7.6% (&plusmn;0.5). They lean cooler than the city, not hotter. This map shows a follow-up question, chosen after the first answer failed, so treat it as exploratory.</p>
+    <p>The count shown is about what chance would give if heat and distance were unrelated (13.1% observed against 12.8%). The finding is a size, not a pattern.</p>
+  </details>
+  <details>
+    <summary>Method and limits</summary>
+    <p><b>Heat (proxy, backtested).</b> Landsat 8 and 9 surface temperature at about 10:30 a.m. local solar time (my arithmetic, not read from the data) on clear days of 100&deg;F or more at Camp Mabry, June to August, 26 scenes in 8 summers. The hottest third is the top third of the 597 populated block groups, ranked within each summer. Where two block groups tie at the cutoff (2022 and 2023) both are flagged, so the 2023 count is 13,217, or 13,013 if the tied block group with 204 residents 65+ is left out. Surface temperature is not air temperature.</p>
+    <p><b>Hindcast.</b> The average of earlier summers picked the hot third better than last summer did (overlap 0.75 against 0.66, 2020 to 2025), but did not predict the count better (mean error 1,173 against 986 people). Only heat is backtested; the cool-place list is today's snapshot.</p>
+    <p><b>Cool places (observed or scenario).</b> Set A: 45 City-dataset sites (recreation centers, senior centers, libraries). Set C adds Travis County centers, two cultural centers, the Asian American Resource Center and a proxy for the ARCH. Set P adds all pools and splash pads regardless of season. Current opening status of added sites is unverified. The ARCH dot is a proxy: the Eighth Street Shelter address next door, because the geocoder placed 500 E 7th St on the wrong side of Congress Avenue. A Travis County center in Jonestown is left out because no geocoder match was found. Click any dot for its name and source. Distance is straight line from each block group's population-weighted center.</p>
+    <p><b>People.</b> ACS 2023 5-year. Margins of error are large at block group level; the panel flags block groups where the margin equals or exceeds the estimate.</p>
+  </details>
+  <p class="small">Sources: Census ACS 2023 5-year and TIGER/Line 2023; USGS Landsat Collection 2 Level-2 via Microsoft Planetary Computer; NOAA NCEI daily summaries (Camp Mabry); City of Austin open data.</p>
+</div>
+
+<div id="stage">
+  <div id="mapL" class="m"></div>
+  <div id="mapR" class="m"></div>
+  <div id="bar"></div>
+  <div id="lblL" class="lbl"></div>
+  <div id="lblR" class="lbl"></div>
+  <div id="tour" class="hidden">
+    <div class="tstep" id="tStep"></div>
+    <h3 id="tTitle"></h3>
+    <p id="tText"></p>
+    <div class="tbtn"><button id="tBack">Back</button><button id="tNext" class="pri">Next</button><button id="tClose">Close</button></div>
+  </div>
+</div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script>
+const YEARS = [2013, 2016, 2017, 2020, 2022, 2023, 2024, 2025], TARGETS = YEARS.slice(2);
+const st = {mode: 'overview', layer: 'avg', year: 2020, method: 'avg', set: 'A', thr: 1.0};
+const SET_LABEL = {A: '45 City-named sites (observed)', C: 'A plus County, cultural, ARCH proxy (scenario)', P: 'C plus all pools and splash pads (scenario)'};
+let fc, summary, sites, mapL, mapR, ready = 0, busy = false, frac = 0.5, tourI = -1, setX = () => {};
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? 'n/a' : Number(n).toLocaleString();
+const prevOf = y => YEARS[YEARS.indexOf(y) - 1];
+const predKey = (y, m) => m === 'avg' ? 'pred_hot_' + y : 'hot_' + prevOf(y);
+
+Promise.all([
+  fetch('data/austin_heat_gap.geojson').then(r => r.json()),
+  fetch('data/summary.json').then(r => r.json()),
+  fetch('data/sites.geojson').then(r => r.json())
+]).then(([a, b, c]) => { fc = a; summary = b; sites = c; init(); });
+
+function init() {
+  const L = $('layer'), Y = $('year'), M = $('method'), S = $('set'), T = $('thr');
+  L.innerHTML = '<option value="avg">Average of 8 summers</option>' +
+    YEARS.map(y => `<option value="${y}">Summer ${y}${summary.scenes_per_summer && summary.scenes_per_summer[y] ? ' (' + summary.scenes_per_summer[y] + ' scenes)' : ''}</option>`).join('');
+  Y.innerHTML = TARGETS.map(y => `<option value="${y}">Summer ${y}</option>`).join('');
+  S.innerHTML = Object.keys(SET_LABEL).map(k => `<option value="${k}">${k}: ${SET_LABEL[k]}</option>`).join('');
+  T.innerHTML = [0.5, 1, 2].map(t => `<option value="${t}">${t} mile${t === 1 ? '' : 's'}</option>`).join('');
+  L.value = st.layer; Y.value = st.year; M.value = st.method; S.value = st.set; T.value = String(st.thr);
+  L.onchange = () => { st.layer = L.value === 'avg' ? 'avg' : parseInt(L.value); update(); };
+  Y.onchange = () => { st.year = parseInt(Y.value); update(); };
+  M.onchange = () => { st.method = M.value; update(); };
+  S.onchange = () => { st.set = S.value; update(); };
+  T.onchange = () => { st.thr = parseFloat(T.value); update(); };
+  $('tabO').onclick = () => { setMode('overview'); update(); };
+  $('tabH').onclick = () => { setMode('hindcast'); update(); };
+  $('tourBtn').onclick = () => tourShow(0);
+  $('tBack').onclick = () => tourShow(tourI - 1);
+  $('tNext').onclick = () => { if (tourI >= TOUR.length - 1) tourClose(); else tourShow(tourI + 1); };
+  $('tClose').onclick = tourClose;
+  document.addEventListener('keydown', e => {
+    if (tourI < 0 || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight' && tourI < TOUR.length - 1) tourShow(tourI + 1);
+    else if (e.key === 'ArrowLeft' && tourI > 0) tourShow(tourI - 1);
+    else if (e.key === 'Escape') tourClose();
+  });
+
+  const blank = {version: 8, sources: {}, layers: [{id: 'paper', type: 'background', paint: {'background-color': '#f7f4ee'}}]};
+  const style = location.search.includes('nobase') ? blank : 'https://tiles.openfreemap.org/styles/positron';
+  mapL = new maplibregl.Map({container: 'mapL', style, center: [-97.74, 30.31], zoom: 10, attributionControl: {compact: true}});
+  mapR = new maplibregl.Map({container: 'mapR', style, center: [-97.74, 30.31], zoom: 10, attributionControl: {compact: true}});
+  mapL.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-left');
+  const link = (a, b) => a.on('move', () => {
+    if (busy) return; busy = true;
+    b.jumpTo({center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(), pitch: a.getPitch()});
+    busy = false;
+  });
+  link(mapL, mapR); link(mapR, mapL);
+  mapL.on('load', () => setup(mapL, 'catL'));
+  mapR.on('load', () => setup(mapR, 'catR'));
+
+  const stage = $('stage'), bar = $('bar');
+  let drag = false;
+  setX = px => {
+    const w = stage.clientWidth, x = Math.max(0, Math.min(w, px));
+    frac = w ? x / w : 0.5;
+    bar.style.left = x + 'px';
+    $('mapR').style.clipPath = 'inset(0 0 0 ' + x + 'px)';
+  };
+  bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e => { if (drag) setX(e.clientX - stage.getBoundingClientRect().left); });
+  bar.addEventListener('pointerup', () => { drag = false; });
+  window.addEventListener('resize', () => { mapL.resize(); mapR.resize(); setX(frac * stage.clientWidth); });
+  setX(stage.clientWidth * 0.5);
+}
+
+function setup(m, key) {
+  const first = (m.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+  m.addSource('bg', {type: 'geojson', data: fc, promoteId: 'geoid'});
+  m.addLayer({id: 'bg-fill', type: 'fill', source: 'bg', paint: {'fill-opacity': 0.8,
+    'fill-color': ['match', ['get', key], 'hotfar', '#b5472a', 'hot', '#e3c9a8', 'far', '#dde4e8', 'other', '#efeadf', '#ffffff']}}, first);
+  if (m === mapL) {
+    const s = 8, d = new Uint8Array(s * s * 4);
+    for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) if ((x + y) % s === 0) { const i = (y * s + x) * 4; d[i] = 60; d[i + 1] = 60; d[i + 2] = 60; d[i + 3] = 200; }
+    m.addImage('hatch', {width: s, height: s, data: d});
+    m.addLayer({id: 'bg-hatch', type: 'fill', source: 'bg', filter: ['==', ['get', 'flip'], 1], paint: {'fill-pattern': 'hatch', 'fill-opacity': 0.55}}, first);
+  }
+  m.addLayer({id: 'bg-line', type: 'line', source: 'bg', paint: {'line-color': '#b8b2a3', 'line-width': 0.5}}, first);
+  m.addLayer({id: 'bg-diff', type: 'line', source: 'bg', filter: ['==', ['get', 'diff'], 1], paint: {'line-color': '#111', 'line-width': 2.2}});
+  m.addLayer({id: 'bg-sel', type: 'line', source: 'bg', filter: ['==', ['get', 'geoid'], ''], paint: {'line-color': '#222', 'line-width': 2.5}});
+  m.addSource('sites', {type: 'geojson', data: sites});
+  m.addLayer({id: 'sites-solid', type: 'circle', source: 'sites', filter: ['==', ['get', 'tier'], 'A'],
+    paint: {'circle-radius': 4, 'circle-color': '#222', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1}});
+  m.addLayer({id: 'sites-hollow', type: 'circle', source: 'sites', filter: ['==', ['get', 'tier'], 'none'],
+    paint: {'circle-radius': 4, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#222', 'circle-stroke-width': 1.5}});
+  m.on('click', 'bg-fill', e => show(e.features[0].properties));
+  for (const lid of ['sites-solid', 'sites-hollow']) {
+    m.on('click', lid, e => {
+      const q = e.features[0].properties;
+      const tag = q.tier === 'A' ? 'City open data, observed'
+        : q.kind === 'proxy' ? 'Proxy location: stands in for the ARCH'
+        : q.tier === 'P' ? 'Pool or splash pad, counted whether or not open (scenario)'
+        : 'Added for the scenario, status unverified';
+      new maplibregl.Popup({closeButton: true, maxWidth: '240px'}).setLngLat(e.lngLat)
+        .setHTML('<b>' + q.name + '</b><br><span style="font-size:12px;color:#6b665c">' + tag + '</span>').addTo(m);
+    });
+    m.on('mouseenter', lid, () => m.getCanvas().style.cursor = 'pointer');
+    m.on('mouseleave', lid, () => m.getCanvas().style.cursor = '');
+  }
+  m.on('mouseenter', 'bg-fill', () => m.getCanvas().style.cursor = 'pointer');
+  m.on('mouseleave', 'bg-fill', () => m.getCanvas().style.cursor = '');
+  if (++ready === 2) { setMode('overview'); update(); }
+}
+
+function setMode(m) {
+  st.mode = m;
+  const h = m === 'hindcast';
+  document.body.classList.toggle('hind', h);
+  $('tabO').classList.toggle('on', !h);
+  $('tabH').classList.toggle('on', h);
+  for (const id of ['mapR', 'bar', 'lblL', 'lblR']) $(id).style.display = h ? 'block' : 'none';
+  if (h) {
+    mapR.resize();
+    mapR.jumpTo({center: mapL.getCenter(), zoom: mapL.getZoom(), bearing: mapL.getBearing(), pitch: mapL.getPitch()});
+    setX(frac * $('stage').clientWidth);
+  }
+}
+
+function cat(h, d, p) {
+  if (h == null || d == null || !(p.pop > 0)) return 'nodata';
+  const far = d > st.thr;
+  return (h && far) ? 'hotfar' : h ? 'hot' : far ? 'far' : 'other';
+}
+
+function stats(y, m) {
+  const pk = predKey(y, m), ak = 'hot_' + y, dk = 'dist_' + st.set + '_mi';
+  let pred = 0, actual = 0, both = 0, either = 0;
+  for (const f of fc.features) {
+    const p = f.properties, d = p[dk];
+    if (d == null || !(p.pop > 0)) continue;
+    const far = d > st.thr, w = p.pop65 || 0;
+    const a = !!(p[pk] && far), b = !!(p[ak] && far);
+    if (a) pred += w;
+    if (b) actual += w;
+    if (a && b) both += w;
+    if (a || b) either += w;
+  }
+  return {pred, actual, both, either, overlap: either ? both / either : NaN};
+}
+
+function update() {
+  const h = st.mode === 'hindcast', dk = 'dist_' + st.set + '_mi';
+  const ov = st.layer === 'avg' ? 'hot_avg' : 'hot_' + st.layer, pk = predKey(st.year, st.method);
+  for (const f of fc.features) {
+    const p = f.properties, d = p[dk];
+    if (h) { p.catL = cat(p[pk], d, p); p.catR = cat(p['hot_' + st.year], d, p); p.flip = 0; p.diff = ((p.catL === 'hotfar') !== (p.catR === 'hotfar')) ? 1 : 0; }
+    else {
+      p.catL = cat(p[ov], d, p); p.catR = 'nodata'; p.diff = 0;
+      p.flip = (st.layer === 'avg' && p.hot_k != null && p.hot_k >= 2 && p.hot_k <= p.summers_with_data - 2) ? 1 : 0;
+    }
+  }
+  mapL.getSource('bg').setData(fc);
+  if (h) mapR.getSource('bg').setData(fc);
+  const hollow = st.set === 'A' ? ['==', ['get', 'tier'], 'none'] : ['match', ['get', 'tier'], st.set === 'C' ? ['C'] : ['C', 'P'], true, false];
+  for (const m of [mapL, mapR]) m.setFilter('sites-hollow', hollow);
+  $('lg1').textContent = `Hottest third and more than ${st.thr} mi from a site`;
+  $('tags').innerHTML = h
+    ? `<span class="tag">Left: backtested</span><span class="tag">Right: observed heat proxy</span><span class="tag">Sites: ${st.set === 'A' ? 'observed' : 'scenario'}</span><span class="tag">People: ACS 2023 estimate</span>`
+    : `<span class="tag">Heat: proxy, backtested</span><span class="tag">Sites: ${st.set === 'A' ? 'observed' : 'scenario'}</span><span class="tag">People: ACS 2023 estimate</span>`;
+  if (h) {
+    const earlier = YEARS.slice(0, YEARS.indexOf(st.year));
+    const how = st.method === 'avg' ? 'average of ' + earlier.join(', ') : 'summer ' + prevOf(st.year) + ' only';
+    $('lblL').innerHTML = `Predicted for ${st.year}<br><span class="small">from ${how}</span>`;
+    $('lblR').innerHTML = `Actual, summer ${st.year}`;
+    headlineH(); table();
+  } else headlineO();
+}
+
+function headlineO() {
+  const {layer, set, thr} = st, R = summary.results[set][thr.toFixed(1)], r = R[layer];
+  const yrs = YEARS.map(y => R[y].people);
+  const what = layer === 'avg' ? 'the hottest third on the average of 8 summers' : `the hottest third in summer ${layer} alone`;
+  $('headline').innerHTML =
+    `<div class="big">${fmt(r.people)}</div>
+     <div>residents 65+ live in ${what} and more than ${thr} mile${thr === 1 ? '' : 's'} from a cool place (${(r.share * 100).toFixed(1)}% of ${fmt(r.p65_total)} residents 65+, margin about &plusmn;${(r.moe_share * 100).toFixed(1)} points, ${r.block_groups} block groups).</div>
+     <div class="small" style="margin-top:6px">By summer this count runs from ${fmt(Math.min(...yrs))} to ${fmt(Math.max(...yrs))}. Treat it as a range.</div>`;
+}
+
+function headlineH() {
+  const s = stats(st.year, st.method), diff = s.pred - s.actual, pct = s.actual ? Math.abs(diff) / s.actual * 100 : NaN;
+  $('headline').innerHTML =
+    `<div class="small" style="margin-bottom:6px">Residents 65+ in the hottest third and more than ${st.thr} mile${st.thr === 1 ? '' : 's'} from a site, summer ${st.year}</div>
+     <div style="display:flex;gap:26px">
+       <div><div class="big">${fmt(Math.round(s.pred))}</div><div class="small">predicted</div></div>
+       <div><div class="big" style="color:#222">${fmt(Math.round(s.actual))}</div><div class="small">actual</div></div>
+     </div>
+     <div style="margin-top:8px">The prediction was ${fmt(Math.round(Math.abs(diff)))} people (${pct.toFixed(0)}%) ${diff >= 0 ? 'too high' : 'too low'}. The two maps agree on ${(s.overlap * 100).toFixed(0)}% of the people that either one flags.</div>`;
+}
+
+function table() {
+  const rows = [], acc = {a: [0, 0, 0], p: [0, 0, 0]};
+  TARGETS.forEach(y => {
+    const a = stats(y, 'avg'), b = stats(y, 'prev');
+    rows.push(`<tr style="${y === st.year ? 'font-weight:bold' : ''}"><td>${y}</td><td>${fmt(Math.round(a.actual))}</td><td>${fmt(Math.round(a.pred))} (${a.overlap.toFixed(2)})</td><td>${fmt(Math.round(b.pred))} (${b.overlap.toFixed(2)})</td></tr>`);
+    if (y >= 2020) {
+      acc.a[0] += Math.abs(a.pred - a.actual); acc.a[1] += a.overlap; acc.a[2]++;
+      acc.p[0] += Math.abs(b.pred - b.actual); acc.p[1] += b.overlap; acc.p[2]++;
+    }
+  });
+  $('tbl').innerHTML = `<tr><th>Summer</th><th>Actual</th><th>Average (overlap)</th><th>Last summer (overlap)</th></tr>` + rows.join('');
+  const n = acc.a[2];
+  $('avgs').innerHTML = `2020 to 2025 means. Count error: average ${fmt(Math.round(acc.a[0] / n))}, last summer ${fmt(Math.round(acc.p[0] / n))} people. Overlap: average ${(acc.a[1] / n).toFixed(2)}, last summer ${(acc.p[1] / n).toFixed(2)}.`;
+}
+
+function show(p) {
+  for (const m of [mapL, mapR]) m.setFilter('bg-sel', ['==', ['get', 'geoid'], p.geoid]);
+  const h = st.mode === 'hindcast', yn = v => v == null ? 'no data' : v ? 'yes' : 'no';
+  const rows = [], add = (k, v) => rows.push(`<tr><td>${k}</td><td>${v}</td></tr>`);
+  add('Residents', fmt(p.pop));
+  if (p.pop65 != null) add('Residents 65+', `${fmt(Math.round(p.pop65))} &plusmn; ${fmt(Math.round(p.pop65_moe))}`);
+  if (p.pop65_moe_ratio != null && p.pop65_moe_ratio >= 1) add('Reliability', 'The margin is as large as the estimate. Do not read this number alone.');
+  else if (p.pop65_moe_ratio != null && p.pop65_moe_ratio >= 0.5) add('Reliability', 'Wide margin.');
+  if (h) {
+    add('Predicted hottest third', yn(p[predKey(st.year, st.method)]));
+    add('Actually hottest third in ' + st.year, yn(p['hot_' + st.year]));
+  } else if (p.heat_avg != null) add('Heat rank', `hotter than ${Math.round(p.heat_avg * 100)}% of Austin block groups (average of summers)`);
+  if (p.hot_k != null) add('In the hottest third', `${p.hot_k} of ${p.summers_with_data} summers`);
+  if (!h && p.temp_c_mean_proxy != null) add('Surface temperature (proxy)', `${p.temp_c_mean_proxy.toFixed(1)} &deg;C (${(p.temp_c_mean_proxy * 9 / 5 + 32).toFixed(0)} &deg;F) typical on clear 100&deg;F+ mornings. Ground surface, not air.`);
+  for (const k of ['A', 'C', 'P']) if (p['dist_' + k + '_mi'] != null)
+    add(`Nearest, set ${k}`, `${p['near_' + k]}, ${p['dist_' + k + '_mi'].toFixed(2)} mi${k === st.set ? ' (selected)' : ''}`);
+  $('detail').innerHTML = `<h2>Block group ${p.geoid}</h2><table>${rows.join('')}</table>
+    <div class="small">Distance is straight line from the population-weighted center. Heat is a proxy.</div>`;
+}
+
+/* ---------- guided tour ---------- */
+const BASE = {mode: 'overview', layer: 'avg', year: 2020, method: 'avg', set: 'A', thr: 1.0};
+const TOUR = [
+  {t: 'The question, and a wrong first guess', s: {},
+   x: `I first predicted that the biggest distance gaps would sit in moderately hot areas with many older or car-free residents. That failed (step 3). This map asks the next question: how many residents 65+ live in the hottest third of Austin and more than a mile from a cool place the City names? About 12,500 of 95,800, or 13.1% (margin about 1.1 points).`},
+  {t: 'How to read the map', s: {},
+   x: `Rust is the answer: hottest third and farther than a mile from a site. Tan is hot but near a site. Blue-gray is far but not in the hottest third. Hatching marks block groups that are hot in some summers and not others. Dots are the 45 City-named sites. Heat is a satellite surface-temperature proxy, not air temperature.`},
+  {t: 'The first answer failed', s: {},
+   x: `I stated beforehand that the farthest block groups would have more older or car-free households. The farthest 10% (59 block groups) have a 65+ share of 9.2% (&plusmn;0.8) against 10.4% (&plusmn;0.3) for the rest, and car-free households of 3.1% (&plusmn;1.0) against 7.6% (&plusmn;0.5). They also lean cooler than the city. The idea was wrong.`},
+  {t: 'The count is about what chance gives', s: {},
+   x: `If heat and distance were unrelated, 12.8% of older residents would land in the hot, far group. The observed figure is 13.1%. So the finding is a size, about 1 in 8, not a pattern of where. The cutoffs (hottest third, one mile) are my choices: at half a mile it is 19.8% observed against 19.9% from chance.`},
+  {t: 'Pools change the count', s: {set: 'P'},
+   x: `Set P is a scenario that counts every City pool and splash pad as a cool place, open or not. The count falls from 12,517 to 9,202 (9.6%). At two miles it falls from 3,944 to 1,783. Many pools read "closed for season" in the data snapshot, so treat 9,202 as a floor.`},
+  {t: 'It moves with the summer', s: {layer: 2017},
+   x: `Using each summer's own hottest third, the count runs from 10,350 (2017) to 14,437 (2013). Most summers rest on only two clear satellite scenes. Click any block group: about 1 in 4 has a margin of error as large as its 65+ estimate.`},
+  {t: 'Hindcast: what earlier summers would have predicted', s: {mode: 'hindcast', year: 2020},
+   x: `Left: the hot-and-far map predicted from summers before 2020 only. Right: what happened. Drag the divider; outlined block groups are where the two disagree. Predicted 11,941, actual 12,823. The model picks the right block groups better than last summer's map (overlap 0.75 against 0.66, 2020 to 2025) but not the count (error 1,173 against 986 people). It also misses the two summers with the highest counts, 2023 and 2024, by 1,500 to 1,700.`},
+  {t: 'What this map cannot tell you', s: {},
+   x: `The cool-place list is a snapshot, so only heat is backtested. Heat is a late-morning surface temperature on days of 100&deg;F or more, not air temperature or exposure. Distance is straight line. The 2023 count shifts by about 200 people depending on how one tied block group is ranked. This question was chosen after the first one failed: treat it as exploratory.`}
+];
+
+function applyState(s) {
+  Object.assign(st, BASE, s);
+  $('layer').value = String(st.layer); $('year').value = String(st.year); $('method').value = st.method;
+  $('set').value = st.set; $('thr').value = String(st.thr);
+  setMode(st.mode);
+  for (const m of [mapL, mapR]) m.setFilter('bg-sel', ['==', ['get', 'geoid'], '']);
+  update();
+}
+function tourShow(i) {
+  if (i < 0 || i >= TOUR.length) return;
+  tourI = i;
+  const s = TOUR[i];
+  applyState(s.s);
+  $('tour').classList.remove('hidden');
+  $('tStep').textContent = `Step ${i + 1} of ${TOUR.length}`;
+  $('tTitle').textContent = s.t;
+  $('tText').innerHTML = s.x;
+  $('tBack').disabled = i === 0;
+  $('tNext').textContent = i === TOUR.length - 1 ? 'Finish' : 'Next';
+  $('side').scrollTop = 0;
+}
+function tourClose() { tourI = -1; $('tour').classList.add('hidden'); }
+</script>
+</body>
+</html>
